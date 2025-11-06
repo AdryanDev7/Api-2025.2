@@ -1,0 +1,64 @@
+package br.com.serratec.service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import br.com.serratec.dto.CategoriaResponseDTO;
+import br.com.serratec.entity.Categoria;
+import br.com.serratec.repository.CategoriaRepository;
+
+@Service
+public class CategoriaService {
+
+	@Autowired
+	private CategoriaRepository repository;
+
+	public List<CategoriaResponseDTO> listar() {
+		List<CategoriaResponseDTO> categoriasDTO = new ArrayList<>();
+		for (Categoria categoria : repository.findAll()) {
+			categoriasDTO
+					.add(new CategoriaResponseDTO(categoria.getId(), categoria.getNome(), categoria.getDescricao()));
+		}
+		return categoriasDTO;
+	}
+
+	public Page<Categoria> listarPorPagina(Pageable pageable) {
+		return repository.findAll(pageable);
+	}
+
+	public Page<Categoria> buscarNome(String pNome, Pageable pageable) {
+		return repository.findByNomeContaining(pNome, pageable);
+	}
+
+	public Categoria editar(Long id, Categoria categoriaDados) {
+
+		Optional<Categoria> categoria = repository.findById(id);
+
+		if (categoria.isPresent()) {
+			Categoria cat = categoria.get();
+			cat.setNome(categoriaDados.getNome());
+			cat.setDescricao(categoriaDados.getDescricao());
+			return repository.save(cat);
+		}
+		throw new RuntimeException("Categoria não encontrada!");
+	}
+
+	public Categoria inserir(Categoria categoria) {
+		return repository.save(categoria);
+	}
+
+	public Categoria buscar(Long id) {
+		Optional<Categoria> categoria = repository.findById(id);
+		if (categoria.isPresent()) {
+			return categoria.get();
+		}
+		throw new RuntimeException("Categoria não encontrada!");
+	}
+
+}

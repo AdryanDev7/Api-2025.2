@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="true"/>
+		<list key="replacehistory">
+			<item value="c"/>
+			<item value="categoria"/>
+			<item value="funcionario"/>
+			<item value="Funcionario"/>
+			<item value="Servico"/>
+			<item value="Endereco"/>
+			<item value="proprietario"/>
+		</list>
+		<list key="findhistory">
+			<item value="categoriaNovosDados"/>
+			<item value="categoriaExistenteopt"/>
+			<item value="manutencao"/>
+			<item value="Manutencao"/>
+			<item value="usuario"/>
+			<item value="repository"/>
+		</list>
+	</section>
+</section>

@@ -1,0 +1,49 @@
+package br.com.serratec.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import br.com.serratec.dto.CategoriaResponseDTO;
+import br.com.serratec.entity.Categoria;
+import br.com.serratec.repository.CategoriaRepository;
+
+@Service
+public class CategoriaService {
+
+	@Autowired
+	private CategoriaRepository repository;
+
+	public List<CategoriaResponseDTO> listar() {
+		List<CategoriaResponseDTO> categoriasDTO = new ArrayList<>();
+		for (Categoria categoria : repository.findAll()) {
+			categoriasDTO.add(new CategoriaResponseDTO(categoria.getId(), categoria.getNome(), categoria.getDescricao()));
+		}
+		return categoriasDTO;
+	}
+
+	public Page<Categoria> listarPorPagina(Pageable pageable) {
+		return repository.findAll(pageable);
+	}
+
+	public Page<Categoria> buscarNome(String pNome, Pageable pageable) {
+		return repository.findByNomeContaining(pNome, pageable);
+	}
+	
+	public List<Categoria> editar(){
+		
+	}
+	
+	public List<Categoria> inserir (){
+		
+	}
+	
+	public Page<Categoria> buscarId(){
+		
+	}
+	
+}
